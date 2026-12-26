@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1016" />
+    <title>逐帧 · K 线回放</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="logo.svg" alt="" width="34" height="34" /><strong>逐帧</strong><span>K 线回放</span>
+      </div>
+      <div class="sep"></div>
+      <div id="pairs">
+        <button data-coin="BTC"><b class="coin btc">₿</b>BTC<span>/USDT</span></button
+        ><button data-coin="ETH"><b class="coin eth"></b>ETH<span>/USDT</span></button
+        ><button id="extra" hidden></button>
+        <button id="search" data-i="search" title="搜索币种  /" aria-label="搜索币种"></button>
+      </div>
+      <div class="sep"></div>
+      <nav id="periods" aria-label="K 线周期">
+        <button data-tf="1440">1D</button><button data-tf="240">4H</button><button data-tf="15">15min</button
+        ><button data-tf="1">1min</button>
+      </nav>
+      <div class="spacer"></div>
+      <div id="actions">
+        <button id="ind" data-i="ind" title="添加或编辑指标"><span>指标</span></button>
+        <button id="multi" data-i="grid" title="切换单图和四周期同屏"><span>四图</span></button>
+        <button id="help" data-i="keys" title="快捷键与数据说明" aria-label="快捷键与数据说明"></button>
+        <button id="full" data-i="full" title="切换全屏" aria-label="切换全屏"></button>
+      </div>
+    </header>
+    <main>
+      <aside id="tools" aria-label="画图工具">
+        <button data-tool="pointer" data-i="pointer" title="十字光标  Esc"></button>
+        <button data-tool="line" data-i="line" title="趋势线  L"></button>
+        <button data-tool="parallel" data-i="parallel" title="平行通道  C"></button>
+        <button data-tool="level" data-i="level" title="水平线  H"></button>
+        <button data-tool="measure" data-i="measure" title="测量涨跌幅  M"></button>
+        <hr />
+        <button id="undo" data-i="undo" title="撤销最近一笔  Ctrl+Z"></button>
+        <button id="clear" data-i="trash" title="清除当前币种的画线"></button>
+        <div class="spacer"></div>
+        <button id="home" data-i="center" title="复位视图  R"></button>
+      </aside>
+      <div id="plots"></div>
+      <div id="loader"><span></span>正在读取行情</div>
+      <div id="msg" role="status" hidden></div>
+    </main>
+    <footer>
+      <div id="bar">
+        <div class="when">
+          <button id="jump" data-i="calendar" title="跳转到指定回放时刻  G">
+            <time>选择日期</time><i data-i="down"></i></button
+          ><small>UTC+8</small>
+        </div>
+        <div class="transport">
+          <button data-i="first" id="first" title="回到第一根  Home"></button>
+          <button data-i="prev" id="back" title="上一根  ←"></button>
+          <button data-i="play" id="play" title="播放 / 暂停  空格"></button>
+          <button data-i="next" id="next" title="下一根  →"></button>
+          <button data-i="last" id="last" title="最后一根  End"></button>
+          <div class="select">
+            <select aria-label="回放速度" id="speed" title="播放速度，1× 每秒一根">
+              <option>0.25×</option>
+              <option>0.5×</option>
+              <option selected>1×</option>
+              <option>2×</option>
+              <option>4×</option>
+              <option>8×</option>
+              <option>16×</option>
+              <option>32×</option>
+            </select>
+          </div>
+        </div>
+        <div class="right">
+          <button id="shuffle" data-i="shuffle" title="随机选取一段行情"><span>随机</span></button
+          ><button id="bookmark" data-i="mark" title="收藏回放时刻 / 查看书签"><span>书签</span></button>
+        </div>
+      </div>
+      <div id="track">
+        <div id="bubble" hidden></div>
+        <input id="slider" type="range" aria-label="回放进度" min="0" max="1000000" step="1" value="0" />
+        <div id="years"></div>
+      </div>
+      <div class="meta">
+        <button id="source" title="查看数据说明"><span id="state"></span><span id="origin"></span></button
+        ><span id="dates"></span>
+        <div class="spacer"></div>
+        <span id="tips"><kbd>Space</kbd> 播放 / 暂停　 <kbd>←</kbd> <kbd>→</kbd> 逐根回放　 滚轮缩放</span>
+      </div>
+    </footer>
+    <dialog id="dialog">
+      <div class="dhead">
+        <h2></h2>
+        <button data-i="x" id="close" title="关闭"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <script src="data/market.js"></script>
+    <script src="market-engine.js"></script>
+    <script src="indicators.js"></script>
+    <script src="chart.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
